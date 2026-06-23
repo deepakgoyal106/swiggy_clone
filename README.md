@@ -1,12 +1,121 @@
-# React + Vite
+# Swiggy Clone 🍔
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A food ordering web application inspired by Swiggy, built using **React**, **Redux Toolkit**, **React Router**, and modern frontend development practices.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Browse restaurants
+- View restaurant details and menu items
+- Search restaurants
+- Add items to cart
+- Remove items from cart
+- Clear cart
+- Redux state management
+- Responsive UI
+- Dynamic routing
+- Context API for user information
+- Persistent cart (if Redux Persist is used)
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React
+- Redux Toolkit
+- React Redux
+- React Router DOM
+- JavaScript (ES6+)
+- CSS3
+- Vite
+- Axios / Fetch API
+
+## 📁 Project Structure
+
+```bash
+src/
+│
+├── components/
+│   ├── Header.jsx
+│   ├── Body.jsx
+│   ├── RestaurantCard.jsx
+│   ├── RestaurantDetails.jsx
+│   ├── Cart.jsx
+│   ├── Search.jsx
+│
+├── utils/
+│   ├── appStore.js
+│   ├── cartSlice.js
+│   ├── userContext.js
+│
+├── App.jsx
+├── main.jsx
+```
+
+## ⚙️ Installation
+
+```bash
+git clone <your-repository-url>
+cd swiggy-clone
+npm install
+npm run dev
+```
+
+## Redux Implementation
+
+### Store Configuration
+
+```js
+import { configureStore } from "@reduxjs/toolkit";
+import cartReducer from "./cartSlice";
+
+const appStore = configureStore({
+  reducer: {
+    cart: cartReducer,
+  },
+});
+
+export default appStore;
+```
+
+### Cart Slice
+
+```js
+const cartSlice = createSlice({
+  name: "cart",
+  initialState: {
+    items: [],
+  },
+  reducers: {
+    addItem: (state, action) => {
+      state.items.push(action.payload);
+    },
+    removeItem: (state) => {
+      state.items.pop();
+    },
+    clearCart: (state) => {
+      state.items.length = 0;
+    },
+  },
+});
+```
+
+## Learning Outcomes
+
+- React Hooks
+- Redux Toolkit
+- React Router
+- API Integration
+- State Management
+- Context API
+- Responsive UI Design
+
+## Future Enhancements
+
+- User Authentication
+- Payment Gateway Integration
+- Order History
+- Wishlist
+- Dark Mode
+- Real-time Order Tracking
+
+## Author
+
+**Deepak Goyal**
